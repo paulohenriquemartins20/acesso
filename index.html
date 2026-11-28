@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JaCut — Em breve</title>
+<meta name="description" content="A nova plataforma para barbeiros: link próprio, agenda com confirmação pelo WhatsApp, vitrine de produtos e controle de ganhos. Em breve.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#05070d;--painel:#0b1120;--borda:#1b2845;--azul:#1f6bff;--claro:#6ea8ff;--texto:#eef3ff;--suave:#9aaaca}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fundo);color:var(--texto);font-family:Manrope,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+h1,h2,h3,.marca{font-family:Sora,system-ui,sans-serif;line-height:1.15}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:rgba(5,7,13,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--borda)}
+nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:12px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--texto);text-decoration:none}
+.marca span{color:var(--claro)}
+.selo{border:1px solid var(--azul);color:var(--claro);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:700;white-space:nowrap}
+.hero{padding:96px 0 80px;background:radial-gradient(ellipse 70% 60% at 50% 0,rgba(31,107,255,.28),transparent 70%);text-align:center}
+.hero svg{filter:drop-shadow(0 0 34px rgba(31,107,255,.65));margin-bottom:28px}
+h1{font-size:clamp(36px,6.5vw,70px);font-weight:800;max-width:900px;margin:22px auto}
+h1 em{font-style:normal;color:var(--claro)}
+.sub{color:var(--suave);font-size:18px;max-width:620px;margin:0 auto 34px}
+.botao{display:inline-block;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;padding:15px 30px;border-radius:12px;box-shadow:0 10px 34px rgba(31,107,255,.4);transition:transform .2s}
+.botao:hover{transform:translateY(-3px)}
+section.bloco{padding:80px 0}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800;margin-bottom:12px}
+.intro{color:var(--suave);max-width:580px;margin-bottom:40px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.card{background:var(--painel);border:1px solid var(--borda);border-radius:18px;padding:28px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--azul);transform:translateY(-4px)}
+.card svg{width:46px;height:46px;padding:11px;border-radius:12px;background:rgba(31,107,255,.16);stroke:var(--claro);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--suave);font-size:15px}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;align-items:center}
+.faixa{background:var(--painel);border-block:1px solid var(--borda)}
+.chat{background:var(--fundo);border:1px solid var(--borda);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.msg{padding:13px 16px;border-radius:16px;max-width:85%;font-size:15px;background:#141e36;align-self:flex-start}
+.msg.eu{background:var(--azul);align-self:flex-end}
+.exemplo{font-size:12px;color:var(--suave);text-align:center}
+.grafico{background:var(--painel);border:1px solid var(--borda);border-radius:24px;padding:24px}
+.barras{display:flex;align-items:flex-end;gap:12px;height:220px;margin:16px 0 8px}
+.barras div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:8px;font-size:13px;color:var(--suave)}
+.barras i{display:block;width:100%;border-radius:8px 8px 0 0;background:#24407a}
+.barras .top i{background:var(--azul);box-shadow:0 0 24px rgba(31,107,255,.7)}
+.barras .top{color:#fff;font-weight:700}
+.final{text-align:center;padding:100px 0;background:radial-gradient(ellipse 60% 70% at 50% 100%,rgba(31,107,255,.3),transparent 70%)}
+.final .intro{margin:0 auto}
+.breve{font-family:Sora,sans-serif;font-weight:800;font-size:clamp(48px,11vw,120px);color:var(--azul);text-shadow:0 0 50px rgba(31,107,255,.6);line-height:1.1;margin-bottom:16px}
+footer{border-top:1px solid var(--borda);padding:34px 0;text-align:center;color:var(--suave);font-size:14px}
+footer strong{color:var(--texto)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="16" fill="#1f6bff"/>
+    <path d="M40 16v22a10 10 0 0 1-20 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M45 12l9 5-7 8" fill="none" stroke="#05070d" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header>
+  <nav class="wrap">
+    <a class="marca" href="#"><svg width="38" height="38" aria-hidden="true"><use href="#logo"/></svg>Ja<span>Cut</span></a>
+    <div class="selo">Em breve</div>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <svg width="110" height="110" role="img" aria-label="Logo JaCut"><use href="#logo"/></svg><br>
+      <span class="selo">Nova startup para barbearias</span>
+      <h1>Sua barbearia com <em>liberdade total</em></h1>
+      <p class="sub">Crie sua conta com um simples toque, ganhe seu link personalizado e cuide de clientes, agenda, vendas e ganhos em um só lugar.</p>
+      <a class="botao" href="#recursos">Conhecer os recursos</a>
+    </div>
+  </div>
+
+  <section class="bloco" id="recursos">
+    <div class="wrap">
+      <h2>Tudo do seu jeito</h2>
+      <p class="intro">Ferramentas pensadas para o barbeiro trabalhar com autonomia.</p>
+      <div class="grade">
+        <article class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>Conta em um toque</h3><p>Cadastro simples e rápido para começar sem complicação.</p></article>
+        <article class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 6 6l1-1"/></svg><h3>Link personalizado</h3><p>Seu próprio endereço para divulgar e receber seus clientes.</p></article>
+        <article class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8 20 18M8.5 16 20 6"/></svg><h3>Cortes e barbas com seus nomes</h3><p>Edite os nomes dos serviços e deixe o catálogo com a sua cara.</p></article>
+        <article class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><h3>Aviso e confirmação no WhatsApp</h3><p>O cliente é notificado e confirma o horário pelo próprio WhatsApp.</p></article>
+        <article class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><h3>Vitrine de produtos</h3><p>Se quiser vender, mostre seus produtos direto na sua página. É opcional.</p></article>
+        <article class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/></svg><h3>Mensagem em massa</h3><p>Chame de volta os clientes que sumiram e recupere atendimentos.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco faixa">
+    <div class="wrap duas">
+      <div>
+        <h2>Cliente avisado, horário confirmado</h2>
+        <p class="intro">A notificação chega pelo WhatsApp e o cliente confirma por lá mesmo.</p>
+      </div>
+      <div class="chat">
+        <div class="msg">Olá! Seu corte está marcado para sábado às 14:00. Você confirma?</div>
+        <div class="msg eu">Confirmo! Até sábado.</div>
+        <div class="msg">Horário confirmado. Esperamos você!</div>
+        <p class="exemplo">Conversa ilustrativa</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <div class="wrap duas">
+      <div>
+        <h2>Seus ganhos somados automaticamente</h2>
+        <p class="intro">Tudo o que você faz vai direto para o banco de dados. Depois é só consultar e descobrir em qual mês ganhou mais dinheiro.</p>
+      </div>
+      <div class="grafico">
+        <strong>Ganhos por mês</strong>
+        <div class="barras" role="img" aria-label="Gráfico ilustrativo em que abril é o mês de maior ganho">
+          <div><i style="height:45%"></i>Jan</div>
+          <div><i style="height:58%"></i>Fev</div>
+          <div><i style="height:50%"></i>Mar</div>
+          <div class="top"><i style="height:85%"></i>Abr</div>
+          <div><i style="height:66%"></i>Mai</div>
+          <div><i style="height:72%"></i>Jun</div>
+        </div>
+        <p class="exemplo">Exemplo ilustrativo</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="final">
+    <div class="wrap">
+      <p class="breve">Em breve</p>
+      <p class="intro">Estamos criando e desenvolvendo o JaCut. Aguarde o lançamento.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Criado e desenvolvido por <strong>Paulo Henrique Martins Raimundo</strong><br>jacut.com.br</div>
+</footer>
+
+</body>
+</html>
