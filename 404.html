@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>jacut.com.br</title>
+<script>
+/* O GitHub Pages abre este arquivo quando o endereço não existe.
+   jacut.com.br/codigo  ->  jacut.com.br/?barbearia=codigo */
+(function(){
+  var cod=new URLSearchParams(location.search).get("barbearia")||"";
+  var partes=location.pathname.split("/").filter(Boolean);
+  if(!cod&&partes.length===1&&partes[0].indexOf(".")<0){
+    try{cod=decodeURIComponent(partes[0])}catch(e){}
+  }
+  location.replace("/"+(cod?"?barbearia="+encodeURIComponent(cod):""));
+})();
+</script>
+<style>body{background:#05070d;color:#eef3ff;font:16px system-ui,sans-serif;text-align:center;padding:60px 16px}a{color:#6ea8ff}</style>
+</head>
+<body>
+<p>Abrindo o JaCut…</p>
+<p><a href="/">Ir para a página inicial</a></p>
+</body>
+</html>

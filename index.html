@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>jacut.com.br — Agendamento para barbearias</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05070d;--card:#0b1120;--line:#1b2845;--ol:#1f6bff;--ol2:#6ea8ff;--tx:#eef3ff;--mu:#9aaaca;--red:#e0665a;--ok:#6fcf8a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.num{font-family:Sora,system-ui,sans-serif;font-weight:800;line-height:1.15}
+h1{font-size:clamp(36px,5.5vw,66px)}h2{font-size:clamp(27px,4vw,40px);margin-bottom:12px}h3{font-size:19px}
+.wrap{width:min(1120px,100% - 32px);margin:auto}
+header{position:sticky;top:0;z-index:20;background:#05070de0;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px Sora,system-ui,sans-serif;cursor:pointer;background:none;border:0;color:var(--tx)}
+.brand svg{width:44px;height:44px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,.btn{font:800 15px Manrope,system-ui,sans-serif;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);padding:12px 18px;cursor:pointer;text-decoration:none;transition:.2s}
+button:hover,.btn:hover{transform:translateY(-2px);border-color:var(--ol)}
+button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.pri{background:linear-gradient(135deg,#1f6bff,#1553d1);color:#fff;border:0;box-shadow:0 8px 30px #1f6bff66}
+.sm{padding:8px 12px;font-size:13px}.bad{color:var(--red)}.good{color:var(--ok)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ol2);outline-offset:2px}
+input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#070b16;color:var(--tx);font:16px Manrope,system-ui,sans-serif;color-scheme:dark}
+label{display:block;font-size:13px;color:var(--mu);margin:12px 0 5px}
+.pole{height:7px;background:repeating-linear-gradient(115deg,var(--ol) 0 18px,#eef3ff 18px 30px,#05070d 30px 48px);background-size:200% 100%;animation:pole 14s linear infinite}
+@keyframes pole{to{background-position:100% 0}}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:70px 0;position:relative}
+.hero:before{content:"";position:absolute;inset:-60px 0;background:radial-gradient(closest-side at 72% 50%,#1f6bff40,transparent);z-index:-1}
+.tag{display:inline-block;border:1px solid var(--ol);color:var(--ol2);border-radius:99px;padding:5px 14px;font-size:13px;font-weight:800;margin-bottom:18px}
+em{font-style:normal;color:var(--ol2)}
+.hero p{color:var(--mu);font-size:19px;max-width:560px;margin:18px 0 28px}
+.phone{justify-self:center;width:min(320px,100%);border:8px solid #16223f;border-radius:40px;background:var(--card);padding:24px 18px;box-shadow:0 30px 80px #000a;transform:rotate(3deg);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(1deg) translateY(-12px)}}
+.line{display:flex;justify-content:space-between;gap:10px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;margin-top:9px;font-size:14px}
+section{padding:55px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.card p,.mu{color:var(--mu)}.num{font-size:36px;color:var(--ol)}
+.cta{text-align:center;background:linear-gradient(135deg,#0f2250,#080d1a);border:1px solid var(--ol);border-radius:28px;padding:50px 20px}
+.narrow{max-width:460px;margin:40px auto}
+.tabs{display:flex;gap:6px;background:#070b16;padding:5px;border-radius:14px;margin:18px 0;overflow-x:auto}
+.tabs button{flex:1;padding:12px 8px;font-size:14px;border:0;background:none;white-space:nowrap}.tabs .on,.pick.on{background:var(--ol);color:#fff}
+.pick{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:16px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin-top:12px}.slots .pick{justify-content:center;padding:11px}
+.step{margin-bottom:16px}.step h3{margin-bottom:12px}
+.total{position:sticky;bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#0f1a35;border-color:var(--ol);z-index:5}
+.order{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.stat b{display:block;font:800 36px Sora,system-ui,sans-serif;color:var(--ol2);overflow-wrap:anywhere}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,150px);visibility:hidden;background:var(--tx);color:#05070d;font-weight:800;padding:14px 20px;border-radius:14px;z-index:50;width:max-content;max-width:calc(100% - 32px);transition:.3s}
+#toast.show{transform:translate(-50%,0);visibility:visible}#toast.err{background:var(--red)}
+dialog{margin:auto;width:min(420px,100% - 32px);background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:20px;padding:24px}dialog::backdrop{background:#000b}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:18px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}.prod:hover{transform:translateY(-4px);border-color:var(--ol)}
+.foto{position:relative;aspect-ratio:1;display:grid;place-items:center;font-size:56px;background:radial-gradient(circle,#172a55,#080d1a)}.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prod>div:last-child{padding:12px 14px}.prod p{line-height:1.35;font-size:14px;overflow-wrap:anywhere}.prod b{font:800 21px Sora,system-ui,sans-serif;color:var(--ol2)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mu);font-size:14px;margin-top:40px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:40px 0}.brand svg{width:38px;height:38px}.phone{transform:none;animation:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+header .brand{padding:0}.card h3+p{margin-top:8px}.card .num+h3{margin-top:6px}
+.dom{font-size:.68em;font-weight:600;opacity:.75}
+@media(max-width:420px){header .brand{font-size:16px;gap:7px}header .brand svg{width:32px;height:32px}header .wrap{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="pole"></div>
+<header><div class="wrap">
+  <button class="brand" onclick="go('home')" aria-label="Início"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1f6bff"/><path d="M40 16v22a10 10 0 0 1-20 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 12l9 5-7 8" fill="none" stroke="#05070d" stroke-width="3" stroke-linecap="round"/></svg><span>Ja<em>Cut</em><span class="dom">.com.br</span></span></button>
+  <nav class="row" id="nav"></nav>
+</div></header>
+<main class="wrap" id="app"></main>
+<footer><div class="wrap row" style="justify-content:space-between"><span>jacut.com.br · Criado e desenvolvido por Paulo Henrique Martins Raimundo</span><button class="sm" onclick="config()">⚙ Servidor</button></div></footer>
+<div id="toast" role="status"></div>
+<dialog id="dlg">
+  <h3>Endereço da API</h3>
+  <label for="url">URL do servidor</label><input id="url">
+  <div class="row" style="margin-top:18px"><button class="pri" onclick="saveUrl()">Salvar</button><button onclick="dlg.close()">Fechar</button></div>
+</dialog>
+
+<script>
+/* ===== CONFIGURAÇÃO ===== */
+const API_PADRAO="https://75181820.xyz";
+const SITE="https://jacut.com.br"; // endereço oficial: é com ele que o link de cada barbeiro é montado
+const HORARIOS={inicio:8,ultimo:26,intervalo:30,fechado:[0]}; // TESTE: ultimo 26 = 02:00 da manhã (normal: 18.5 = 18:30) · fechado 0 = domingo
+
+/* ===== VITRINE DE PRODUTOS =====
+   Um bloco { } por produto.
+   imagem: link (https://...) ou nome de um arquivo na mesma pasta deste HTML, ex.: "pomada.jpg"
+   barbearia: código do link (ex.: "paulo01"). Vazio "" aparece em todas. */
+const PRODUTOS=[
+  {nome:"Pomada modeladora (exemplo)", preco:"35",    imagem:"", barbearia:""},
+  {nome:"Óleo para barba (exemplo)",   preco:"28,50", imagem:"", barbearia:""},
+  {nome:"Shampoo masculino (exemplo)", preco:"30",    imagem:"", barbearia:""},
+];
+
+const $=s=>document.querySelector(s), app=$("#app"), dlg=$("#dlg");
+const mem={};
+const store={get(k){try{return localStorage.getItem("fnr_"+k)}catch(e){return mem[k]||null}},set(k,v){mem[k]=v;try{v==null?localStorage.removeItem("fnr_"+k):localStorage.setItem("fnr_"+k,v)}catch(e){}}};
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=v=>Number(String(v).replace(",",".")||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const br=s=>/^\d{4}-\d\d-\d\d$/.test(s)?s.split("-").reverse().join("/"):s;
+
+let api=(v=>!v||v.includes("192.168.")?API_PADRAO:v)(store.get("api")), token=store.get("token"), admin=store.get("admin")==="true", paths=null, view="home";
+/* aceita o código puro, jacut.com.br/codigo ou jacut.com.br/?barbearia=codigo */
+function codigo(v){
+  v=String(v||"").trim();
+  const m=v.match(/https?:\/\/\S+|(?:www\.)?jacut\.com\.br\S*/i);
+  if(m)try{const u=new URL(/^http/i.test(m[0])?m[0]:"https://"+m[0]);
+    v=u.searchParams.get("barbearia")||decodeURIComponent(u.pathname.split("/").filter(Boolean)[0]||"")}catch(e){}
+  v=v.replace(/^\/+|\/+$/g,"");
+  return /^(index(\.html)?|404(\.html)?)$/i.test(v)?"":v;
+}
+const linkBarbeiro=cod=>SITE+"/?barbearia="+encodeURIComponent(cod);
+const linkUrl=codigo(new URLSearchParams(location.search).get("barbearia"));
+if(linkUrl) store.set("link",linkUrl);
+
+let timer;
+function toast(m,err){const t=$("#toast");t.textContent=m;t.className="show"+(err?" err":"");clearTimeout(timer);timer=setTimeout(()=>t.className="",4500)}
+
+/* ===== API ===== */
+async function discover(){ // acha o prefixo de cada rota pelo /openapi.json
+  if(paths) return;
+  try{const r=await fetch(api+"/openapi.json");if(r.ok)paths=Object.keys((await r.json()).paths)}catch(e){}
+}
+function route(p){
+  if(!paths||paths.includes(p))return p;
+  return paths.find(x=>x.endsWith(p))||p;
+}
+async function call(path,{body,method="POST",param}={}){
+  await discover();
+  let full=param!==undefined?route(path+"/{link}").replace("{link}",encodeURIComponent(param)):route(path);
+  const h={};if(token)h.Authorization="Bearer "+token;if(body)h["Content-Type"]="application/json";
+  const c=new AbortController(), t=setTimeout(()=>c.abort(),20000);
+  let r;
+  try{r=await fetch(api+full,{method,headers:h,body:body?JSON.stringify(body):undefined,signal:c.signal})}
+  catch(e){throw {status:0,message:"Não consegui conectar na API. Confira se o servidor está ligado ou abra ⚙ Servidor."}}
+  finally{clearTimeout(t)}
+  const data=await r.json().catch(()=>null);
+  if(!r.ok){
+    const d=typeof data?.detail==="string"?data.detail:"";
+    if(r.status===401&&token&&!/reservado|existir/.test(d)){logout();throw {status:401,message:"Sua sessão expirou. Entre novamente."}}
+    throw {status:r.status,detail:d,message:r.status===429?"Muitas tentativas. Espere alguns minutos.":d||"Erro no servidor ("+r.status+")"}
+  }
+  return data;
+}
+
+function config(){$("#url").value=api;dlg.showModal()}
+function saveUrl(){api=$("#url").value.trim().replace(/\/+$/,"");store.set("api",api);paths=null;dlg.close();toast("Servidor salvo")}
+
+/* ===== NAVEGAÇÃO ===== */
+function go(v){
+  if((v==="agendar"||v==="painel")&&!token)v="login";
+  view=v;
+  $("#nav").innerHTML=token?`<button class="sm pri" onclick="go('${admin?"painel":"agendar"}')">${admin?"Meu painel":"Agendar"}</button><button class="sm" onclick="logout()">Sair</button>`
+   :`<button class="sm" onclick="go('login')">Entrar</button><button class="sm pri" onclick="go('cadastro')">Criar conta</button>`;
+  ({home,login:()=>auth(false),cadastro:()=>auth(true),agendar,painel})[v]();
+  scrollTo(0,0);
+}
+function logout(){token=null;admin=false;store.set("token",null);store.set("admin",null);go("login")}
+let tipoConta="2";
+function signup(t){tipoConta=t;go("cadastro")}
+
+function home(){
+app.innerHTML=`
+<div class="hero"><div>
+ <span class="tag">✂ A agenda da barbearia, no automático</span>
+ <h1>Sua cadeira cheia.<br><em>Sua agenda no controle.</em></h1>
+ <p>O cliente escolhe o corte, o dia e a hora pelo seu link. Você recebe o aviso na hora e controla tudo num painel simples.</p>
+ <div class="row"><button class="pri" onclick="signup('1')">Cadastrar minha barbearia</button><button onclick="signup('2')">Quero agendar</button></div>
+</div>
+<div class="phone" aria-hidden="true"><h3>Novo agendamento 🔔</h3><p class="mu" style="font-size:13px">Exemplo de como funciona</p>
+ <div class="line"><span>✂ Degradê</span><b>R$ 35</b></div><div class="line"><span>🧔 Barba</span><b>R$ 25</b></div><div class="line"><span>📅 Sábado</span><b>15:00</b></div>
+ <div class="line" style="background:var(--ol);color:#fff"><b>Total</b><b>R$ 60</b></div></div></div>
+<section><h2>Três passos e pronto</h2><div class="grid">
+ <div class="card"><div class="num">01</div><h3>Cadastre a barbearia</h3><p>Coloque seus cortes, a barba e os preços.</p></div>
+ <div class="card"><div class="num">02</div><h3>Compartilhe seu link</h3><p>Mande no WhatsApp ou coloque na bio. Cada barbeiro tem o seu.</p></div>
+ <div class="card"><div class="num">03</div><h3>Receba os pedidos</h3><p>O horário fica reservado e o aviso chega no Telegram.</p></div></div></section>
+<section><h2>Feito para quem vive da <em>tesoura</em></h2><div class="grid">
+ <div class="card"><h3>🔗 Link próprio</h3><p>O cliente cai direto na sua barbearia, com a sua tabela de preços.</p></div>
+ <div class="card"><h3>📅 Sem horário duplicado</h3><p>Horário já reservado não pode ser marcado de novo.</p></div>
+ <div class="card"><h3>💰 Faturamento</h3><p>Veja o total recebido e o resultado de cada mês.</p></div>
+ <div class="card"><h3>📱 Chama no WhatsApp</h3><p>Fale com o cliente em um toque, direto do painel.</p></div></div></section>
+<section class="cta"><h2>Pare de anotar horário no caderno</h2><p class="mu">Crie sua conta e envie o link ao primeiro cliente.</p><br><button class="pri" onclick="signup('1')">Começar agora</button></section>`;
+}
+
+/* ===== LOGIN / CADASTRO ===== */
+function auth(novo){
+app.innerHTML=`<form class="card narrow" id="f"><h2>${novo?"Criar conta":"Entrar"}</h2>
+${store.get("link")?`<p class="mu">Barbearia do link: <b>${esc(store.get("link"))}</b></p>`:""}
+${novo?`<div class="tabs"><button type="button" data-t="2">Sou cliente</button><button type="button" data-t="1">Sou barbeiro</button></div>`:""}
+<label for="nome">${novo?"Nome (cliente) ou nome da barbearia":"Nome"}</label><input id="nome" required autocomplete="username">
+${novo?`<label for="zap">WhatsApp com DDD</label><input id="zap" required inputmode="numeric" pattern="[0-9]{10,11}" placeholder="34999999999">`:""}
+<label for="senha">Senha</label><input id="senha" type="password" required autocomplete="${novo?"new":"current"}-password">
+<br><br><button class="pri" style="width:100%" id="ok">${novo?"Criar minha conta":"Entrar"}</button>
+<p style="text-align:center;margin-top:14px"><button type="button" class="sm" onclick="go('${novo?"login":"cadastro"}')">${novo?"Já tenho conta":"Criar uma conta"}</button></p></form>`;
+const tabs=[...app.querySelectorAll("[data-t]")],mark=()=>tabs.forEach(b=>b.className=b.dataset.t===tipoConta?"on":"");mark();
+tabs.forEach(b=>b.onclick=()=>{tipoConta=b.dataset.t;mark()});
+$("#f").onsubmit=async e=>{e.preventDefault();const btn=$("#ok");btn.disabled=true;
+ const nome=$("#nome").value.trim(),senha=$("#senha").value;
+ try{
+  if(novo){await call("/criar_conta/criando",{body:{nome,senha,whatssap:$("#zap").value,tipo:tipoConta}})}
+  const r=await call("/login",{body:{nome,senha}});
+  const t=r&&(r["token "]||r.token||r.access_token);
+  if(!t)throw{message:r?.senha?"Senha incorreta.":"Usuário não encontrado."};
+  token=t;
+  admin=(await call("/retorna_admin"))?.admin==="true";
+  store.set("token",token);store.set("admin",String(admin));
+  if(!admin&&store.get("link"))await vincular(store.get("link"));
+  go(admin?"painel":"agendar");
+ }catch(err){toast(err.detail==="usuario existir"?"Esse nome ou WhatsApp já está cadastrado.":err.message,true);btn.disabled=false}
+};
+}
+async function vincular(link){
+  try{
+    const r=await call("/id_link",{method:"GET",param:link});
+    if(!r?.ID){toast("Barbearia não encontrada. Confira o link.",true);return false}
+    const s=await call("/receber_id_link",{body:{id:String(r.ID)}});
+    if(s?.id==="nao adm")return false;
+    store.set("link",link);return true;
+  }catch(e){toast(e.message,true);return false}
+}
+
+/* ===== VITRINE ===== */
+function vitrine(codigo){
+  const l=PRODUTOS.filter(p=>!p.barbearia||p.barbearia===codigo);
+  if(!l.length)return "";
+  return `<section><h2>Vitrine de <em>produtos</em></h2><p class="mu">Peça o seu na barbearia.</p><div class="prods">${l.map(p=>`<article class="prod"><div class="foto"><span aria-hidden="true">🧴</span>${p.imagem?`<img src="${esc(p.imagem)}" alt="${esc(p.nome)}" loading="lazy" onerror="this.remove()">`:""}</div><div><p>${esc(p.nome)}</p><b>${money(p.preco)}</b></div></article>`).join("")}</div></section>`;
+}
+
+/* ===== CLIENTE ===== */
+const ocupados=new Set();
+async function agendar(){
+  app.innerHTML=`<section><p class="mu">Carregando serviços…</p></section>`;
+  const link=store.get("link");const ligado=link?await vincular(link):false;
+  if(view!=="agendar")return;
+  let d;try{d=await call("/devolver_cortes")}catch(e){if(view==="agendar")app.innerHTML=`<section class="card narrow"><p>${esc(e.message)}</p><br><button class="pri" onclick="go('agendar')">Tentar de novo</button></section>`;return}
+  if(view!=="agendar")return;
+  const cortes=d?.cortes||[],barba=(d?.barba||[])[0];
+  const s={corte:null,barba:false,data:iso(new Date()),hora:null};
+  app.innerHTML=`<section><h2>Marque seu <em>horário</em></h2>
+  <form class="card step row" id="lk" style="flex-wrap:nowrap"><input id="cod" aria-label="Código ou link da barbearia" placeholder="Código ou link da barbearia" value="${esc(store.get("link")||"")}" required><button id="ent">Entrar</button></form>
+  ${!cortes.length&&!barba?`<div class="card"><h3>Nenhum serviço para mostrar</h3><p>${!link?"Cole acima o código que o barbeiro te enviou e toque em Entrar.":ligado?`A barbearia <b>${esc(link)}</b> foi encontrada, mas a API não devolveu cortes nem barba. O barbeiro precisa cadastrar os serviços.`:`Não consegui entrar na barbearia <b>${esc(link)}</b>. Confira o código.`}</p><br><button class="pri" onclick="go('agendar')">Tentar de novo</button></div>`:`
+  <div class="card step"><h3>1. Corte</h3><div class="opts">${cortes.map((c,i)=>`<button class="pick" data-c="${i}"><span>✂ ${esc(c.tipo_corte)}</span><span>${money(c.preco)}</span></button>`).join("")||'<p class="mu">Sem cortes cadastrados.</p>'}</div></div>
+  ${barba?`<div class="card step"><h3>2. Barba</h3><div class="opts"><button class="pick" id="bb"><span>🧔 ${esc(barba.nome)}</span><span>${money(barba.valor)}</span></button></div></div>`:""}
+  <div class="card step"><h3>${barba?3:2}. Dia e hora</h3><input type="date" id="dia" aria-label="Data" min="${s.data}" value="${s.data}"><div class="slots" id="slots"></div></div>
+  <div class="card total"><div><div class="mu" id="res"></div><div class="num" id="tot"></div></div><button class="pri" id="conf">Confirmar agendamento</button></div>`}</section>${vitrine(link||"")}`;
+  $("#lk").onsubmit=async e=>{e.preventDefault();const v=codigo($("#cod").value);if(!v)return toast("Digite o código da barbearia.",true);$("#ent").disabled=true;store.set("link",v);go("agendar")};
+  if(!$("#conf"))return;
+  function draw(){
+    app.querySelectorAll("[data-c]").forEach(b=>b.classList.toggle("on",s.corte===cortes[b.dataset.c]));
+    $("#bb")?.classList.toggle("on",s.barba);
+    const now=new Date(),fech=HORARIOS.fechado.includes(new Date(s.data+"T12:00").getDay());let h="";
+    for(let m=HORARIOS.inicio*60;!fech&&s.data&&m<=HORARIOS.ultimo*60;m+=HORARIOS.intervalo){
+      const t=`${String((m/60|0)%24).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`;
+      const off=new Date(s.data+"T00:00").getTime()+m*60000<now||ocupados.has((store.get("link")||"")+s.data+t);
+      if(off&&s.hora===t)s.hora=null;
+      h+=`<button class="pick ${s.hora===t?"on":""}" data-h="${t}" ${off?"disabled":""}>${t}</button>`}
+    $("#slots").innerHTML=h||'<p class="mu">Fechado neste dia.</p>';
+    $("#slots").querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{s.hora=b.dataset.h;draw()});
+    $("#tot").textContent=money((s.corte?+s.corte.preco:0)+(s.barba?+barba.valor:0));
+    $("#res").textContent=[s.corte?.tipo_corte,s.barba&&"Barba",s.hora&&br(s.data)+" às "+s.hora].filter(Boolean).join(" · ")||"Escolha o serviço";
+    $("#conf").disabled=!((s.corte||s.barba)&&s.hora);
+  }
+  app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const c=cortes[b.dataset.c];s.corte=s.corte===c?null:c;draw()});
+  if($("#bb"))$("#bb").onclick=()=>{s.barba=!s.barba;draw()};
+  $("#dia").onchange=e=>{s.data=e.target.value;s.hora=null;draw()};
+  $("#conf").onclick=async()=>{
+    $("#conf").disabled=true;const key=(store.get("link")||"")+s.data+s.hora;
+    const body={numerico:s.corte&&s.barba?"12":s.corte?"1":"2",tipo:s.corte?s.corte.tipo_corte:"barba",data1:s.data,hora1:s.hora};
+    const pronto=aviso=>{ocupados.add(key);app.innerHTML=`<section class="card narrow" style="text-align:center"><div class="num">✓</div><h2>Horário marcado!</h2><p>${esc($t)}</p><p class="mu">${aviso}</p><br><button class="pri" onclick="go('agendar')">Fazer outro</button></section>`;scrollTo(0,0)};
+    const $t=br(s.data)+" às "+s.hora;
+    try{const r=await call("/pedido",{body});
+      if(typeof r==="string"&&r.startsWith("pedido gravado"))pronto("Te esperamos na barbearia.");
+      else{toast("Serviço não cadastrado. Atualize a página.",true);draw()}
+    }catch(e){
+      if(e.detail==="ja reservado"){ocupados.add(key);s.hora=null;toast("Esse horário já foi reservado. Escolha outro.",true);draw()}
+      else if(e.status===502)pronto("Seu pedido foi salvo, mas o aviso automático falhou. Avise o barbeiro.");
+      else{toast(e.message,true);if(token)draw()}
+    }
+  };
+  draw();
+}
+
+/* ===== PAINEL DO BARBEIRO ===== */
+let aba="pedidos";
+async function painel(){
+  app.innerHTML=`<section><h2>Painel do <em>barbeiro</em></h2>
+  <div class="card" id="share"><p class="mu">Seu link de agendamento</p><p id="meu" style="overflow-wrap:anywhere;font-weight:800">…</p><div class="row" style="margin-top:12px"><button class="pri sm" id="cp">Copiar link</button><a class="btn sm" id="wa" target="_blank" rel="noopener">Enviar no WhatsApp</a></div></div>
+  <div class="tabs">${[["pedidos","📋 Pedidos"],["servicos","✂ Serviços"],["caixa","💰 Faturamento"],["loja","🛍 Vitrine"]].map(([k,n])=>`<button class="${aba===k?"on":""}" onclick="aba='${k}';painel()">${n}</button>`).join("")}</div><div id="box"><p class="mu">Carregando…</p></div></section>`;
+  const box=$("#box"),atual=aba;
+  call("/retorna_link").then(r=>{const cod=r?.["link de acesso"];if(!cod||!$("#meu"))return;
+    const u=linkBarbeiro(cod);$("#meu").textContent=u;
+    $("#wa").href="https://wa.me/?text="+encodeURIComponent("Marque seu horário: "+u);
+    $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(u);toast("Link copiado")}catch(e){const r=document.createRange();r.selectNodeContents($("#meu"));getSelection().removeAllRanges();getSelection().addRange(r);toast("Link selecionado: copie manualmente")}}
+  }).catch(e=>toast(e.message,true));
+  try{await ({pedidos,servicos,caixa,loja})[atual](box)}catch(e){box.innerHTML=`<div class="card">${esc(e.message)}</div>`}
+}
+async function loja(box){
+  const r=await call("/retorna_link");
+  box.innerHTML=vitrine(r?.["link de acesso"]||"")||'<div class="card">Nenhum produto na vitrine.</div>';
+}
+async function pedidos(box){
+  const r=await call("/carrega_pedidos",{method:"GET"});
+  if(!r?.Pedidos)throw{message:"Área somente para o barbeiro."};
+  const l=r.Pedidos.sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
+  box.innerHTML=`<div class="row" style="justify-content:space-between"><b>${l.length} pendente(s)</b><button class="sm" onclick="painel()">↻ Atualizar</button></div>`+(l.map(p=>{let z=String(p.whatssap||"").replace(/\D/g,"");if(z.length<=11)z="55"+z;
+  return`<div class="card order"><div><h3>${esc(p.hora)} · ${esc(br(p.data))}</h3><b>${esc(p.nome)}</b><p>${esc(p.tipo_corte)}</p></div><div class="row"><a class="btn sm" href="https://wa.me/${z}" target="_blank" rel="noopener">WhatsApp</a>${[["pago","✓ Pago","good"],["cancelado","Cancelar",""],["apagar","Apagar","bad"]].map(([s,n,c])=>`<button class="sm ${c}" data-id="${esc(p.id_unico)}" data-s="${s}">${n}</button>`).join("")}</div></div>`}).join("")||'<div class="card order">Nenhum pedido pendente. Compartilhe seu link!</div>');
+  box.querySelectorAll("[data-s]").forEach(b=>b.onclick=async()=>{
+    // toque duplo para confirmar ações que não voltam
+    if(b.dataset.s!=="pago"&&!b.dataset.ok){b.dataset.ok=1;b.textContent="Confirmar?";setTimeout(()=>{delete b.dataset.ok;b.textContent=b.dataset.s==="apagar"?"Apagar":"Cancelar"},3000);return}
+    b.disabled=true;try{await call("/mudar_status",{body:{id:String(b.dataset.id),status:b.dataset.s}});toast("Pedido atualizado");painel()}catch(e){toast(e.message,true);b.disabled=false}});
+}
+async function servicos(box){
+  const d=await call("/devolver_cortes"),barba=d?.barba||[];
+  const form=(id,t,n,btn)=>`<form id="${id}" class="card step"><h3>${t}</h3><label>Nome</label><input name="nome" aria-label="Nome" required value="${esc(n?.nome||"")}" ${n?"readonly":""}><label>Preço em reais (sem centavos)</label><input name="preco" aria-label="Preço" required inputmode="numeric" pattern="[0-9]+" value="${esc(n?.valor||"")}"><br><br><button class="pri">${btn}</button></form>`;
+  box.innerHTML=form("fc","Novo corte",null,"Salvar corte")+`<div class="card step"><h3>Meus cortes</h3>${(d?.cortes||[]).map(c=>`<div class="line"><span>${esc(c.tipo_corte)} — ${money(c.preco)}</span><button class="sm bad" data-del="${esc(c.tipo_corte)}">Apagar</button></div>`).join("")||'<p class="mu">Nenhum ainda.</p>'}</div>`
+   +(barba[0]?form("fa","Preço da barba",barba[0],"Atualizar barba"):form("fb","Cadastrar barba",null,"Salvar barba"));
+  const send=async(p,body)=>{try{const r=await call(p,{body});if(r?.["ja existir"])return toast("Já existe um serviço com esse nome.",true);if(r?.admin==="false"||Array.isArray(r))return toast("Não foi possível salvar.",true);toast("Salvo!");painel()}catch(e){toast(e.message,true)}};
+  const on=(id,p,mk)=>{const f=$("#"+id);if(f)f.onsubmit=e=>{e.preventDefault();send(p,mk(f.elements.namedItem("nome").value.trim(),f.elements.namedItem("preco").value))}};
+  on("fc","/corte/salva",(tipo,preco)=>({tipo,preco}));on("fb","/barba/salva",(tipo,preco)=>({tipo,preco}));on("fa","/barba/atualiza",(nome,preco)=>({nome,preco}));
+  box.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Confirmar?";return}send("/corte/apagar",{nome:b.dataset.del})});
+}
+async function caixa(box){
+  const r=await call("/financa"),total=r?.["total de cortes confirmados"];
+  if(total===undefined)throw{message:"Área somente para o barbeiro."};
+  box.innerHTML=`<div class="grid" style="margin:0"><div class="card stat">Total recebido<b>${money(total)}</b></div><div class="card stat">No mês escolhido<b id="vm">…</b><input type="month" id="mes" aria-label="Mês" value="${iso(new Date()).slice(0,7)}"></div></div>`;
+  let n=0;
+  async function mes(){const v=$("#mes").value,id=++n;if(!v)return;$("#vm").textContent="…";
+    // uma única chamada: a API soma todas as datas que começam com AAAA-MM
+    try{const x=await call("/quanto_ganhou_cada_mes_ano",{body:{data0:v}});
+      if(id!==n||!$("#vm"))return;$("#vm").textContent=money(x?.["total baseado no ano mes"]||0)}catch(e){if($("#vm"))$("#vm").textContent="—";toast(e.message,true)}}
+  $("#mes").onchange=mes;mes();
+}
+
+/* ===== INÍCIO ===== */
+(async()=>{
+  if(token&&!admin&&linkUrl){await vincular(linkUrl);go("agendar")}
+  else if(token)go(admin?"painel":"agendar");
+  else go(linkUrl?"cadastro":"home");
+})();
+</script>
+</body>
+</html>
